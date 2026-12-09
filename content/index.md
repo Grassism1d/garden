@@ -7,16 +7,13 @@ cssclasses:
 <div class="tui-hero">
   <p class="tui-prompt">timi@nros:~$ <span>cat welcome.txt</span></p>
   <p class="tui-lede">High School, 
+    matrix + mastodon - @nevermeetyouridols:matrix.org
+	  fluxer - percas0#0298
 	  My unfiltered ecosystem of analog upgrading, music opinions, thoughts on tech and Ai, life in high-school, and more.
 	  
 	  `"A COMPUTER CAN NEVER BE HELD ACCOUNTABLE,
 	  THEREFORE A COMPUTER MUST NEVER MAKE A MANAGEMENT DECISION."`
-	  	 	
-	  [mastodon](https://mastodon.social/@nevermeetyouridols)
-	  matrix - @nevermeetyouridols:matrix.org
-	  fluxer - percas0#0298
-	  
-	  
+	  	 		  
   </p>
 </div>
 <p class="blinkie-wrap"><img src="/static/blogarden-blinkie.gif" alt="Blogarden blinkie" class="blinkie"></p>
@@ -26,3 +23,5 @@ cssclasses:
   <a href="/tools-resources/"><span class="perm">drwxr-xr-x</span><span class="name">~/tools-resources/</span><span class="desc">tools and resources</span></a>
   <a href="/visitors"><span class="perm">-rw-r--r--</span><span class="name">~/visitors/</span><span class="desc">visitor statistics</span></a>
 </div>
+
+
