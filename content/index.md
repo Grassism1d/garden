@@ -7,7 +7,9 @@ cssclasses:
 <div class="tui-hero">
   <p class="tui-prompt">timi@nros:~$ <span>cat welcome.txt</span></p>
   <p class="tui-lede">High School, >18
-	  My unfily
+	  My unfiltered ecosystem of analog upgrading, music opinions, thoughts on tech and Ai, life in high-school, and more.
+	  
+	  
   </p>
 </div>
 
