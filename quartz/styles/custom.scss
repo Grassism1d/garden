@@ -68,6 +68,7 @@ html { background: var(--light); scroll-padding-top: 3rem; }
 body {
   margin: 0;
   padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
   background: var(--light);
   color: var(--darkgray);
   font-family: var(--bodyFont);
@@ -147,6 +148,7 @@ body {
   text-overflow: ellipsis;
 }
 .tui-path .tui-path-rest { color: var(--dark); }
+#tui-bar .tui-path { text-transform: none; }
 .tui-filter {
   display: flex;
   align-items: center;
@@ -452,7 +454,7 @@ body {
 .page .backlinks li:last-child { border-bottom: 0; }
 
 /* properties / breadcrumbs / footer */
-.page .breadcrumbs { display: none; font-family: var(--codeFont); font-size: .55rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: 0 0 1rem; }
+.page .breadcrumbs { display: none !important; font-family: var(--codeFont); font-size: .55rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: 0 0 1rem; }
 .page .breadcrumbs a { color: var(--gray); text-decoration: none; }
 .page .note-properties { border: 1px solid var(--lightgray); border-radius: 0; background: transparent; font-family: var(--codeFont); font-size: .64rem; }
 .page .note-properties th { text-transform: uppercase; letter-spacing: .06em; }
@@ -576,7 +578,7 @@ body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minm
 }
 
 @media all and ($mobile) {
-  body { padding-top: 2.2rem; font-size: 14px; }
+  body { padding-top: 2.2rem; padding-bottom: 2.2rem; font-size: 14px; }
 
   #tui-bar {
     height: 2.2rem;
