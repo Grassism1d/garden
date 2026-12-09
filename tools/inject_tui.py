@@ -85,6 +85,7 @@ BADGES = """<!-- tui-badges:start -->
   <a href="https://noskid.today" target="_blank" rel="noopener"><img src="/static/noskid-badge.svg" alt="NoSkid Verification" class="noskid-badge"></a>
   <img src="/static/gengar-badge.gif" alt="Gengar" class="gengar-badge">
   <a href="https://blinkies.cafe" target="_blank" rel="noopener"><img src="https://blinkies.cafe/b/display/blinkiesCafe-badge.gif" alt="blinkies.cafe | make your own blinkies!" class="blinkies-badge"></a>
+  <a href="https://keepandroidopen.org/" target="_blank" rel="noopener"><img src="/static/altered-deal.png" alt="Keep Android Open" class="keepandroid-badge"></a>
 </div>
 <!-- tui-badges:end -->"""
 
