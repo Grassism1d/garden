@@ -646,5 +646,25 @@ body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minm
   .page > #quartz-body .page-listing .tags { justify-content: flex-start; }
   .page > #quartz-body .page-listing .meta { font-size: .5rem; }
 
+  .page > #quartz-body footer {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .6rem .7rem;
+    text-align: center;
+  }
+  .page > #quartz-body footer p,
+  .page > #quartz-body footer ul {
+    margin: .3rem 0;
+    padding: 0;
+    text-align: center;
+  }
+  .page > #quartz-body footer ul {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    list-style: none;
+  }
+
   #laptop-status { left: 8px; bottom: 8px; font-size: 9px; padding: 4px 7px; }
 }
