@@ -454,6 +454,7 @@ body {
 .page .backlinks li:last-child { border-bottom: 0; }
 
 /* properties / breadcrumbs / footer */
+.page .breadcrumb-container { display: none !important; }
 .page .breadcrumbs { display: none !important; font-family: var(--codeFont); font-size: .55rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: 0 0 1rem; }
 .page .breadcrumbs a { color: var(--gray); text-decoration: none; }
 .page .note-properties { border: 1px solid var(--lightgray); border-radius: 0; background: transparent; font-family: var(--codeFont); font-size: .64rem; }
@@ -566,6 +567,21 @@ body {
 .page .page-listing .tags { display: flex; flex-wrap: wrap; gap: .15rem; list-style: none; padding: 0; margin: 0; justify-content: flex-end; }
 body:has(.page-listing) .right.sidebar { display: none; }
 body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minmax(0, 1fr); }
+/* ---- index Gengar + footer badges --------------------------------------- */
+.gengar-wrap { display: flex; justify-content: center; margin: 1.2rem 0; }
+.page img.gengar-inline { display: block; width: min(100%, 480px); height: auto; border: 0; image-rendering: pixelated; }
+#tui-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  padding-top: .6rem;
+  margin-top: .5rem;
+  border-top: 1px solid var(--lightgray);
+}
+#tui-badges img { height: 30px !important; width: auto !important; border: 0; image-rendering: auto; }
+
 @media all and ($tablet) {
   .page > #quartz-body { grid-template-columns: 220px minmax(0, 1fr); }
   .page > #quartz-body .sidebar.left { border-right: 1px solid var(--dark); }
