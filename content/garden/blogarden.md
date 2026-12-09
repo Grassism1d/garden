@@ -10,5 +10,5 @@ cssclasses:
 ---
 Why on earth did i make this?
 
-I would make a yt 
+
 
