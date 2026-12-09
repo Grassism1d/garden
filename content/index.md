@@ -6,7 +6,9 @@ cssclasses:
 
 <div class="tui-hero">
   <p class="tui-prompt">timi@nros:~$ <span>cat welcome.txt</span></p>
-  <p class="tui-lede">A living garden of notes, ideas, and things I keep coming back to.</p>
+  <p class="tui-lede">High School, >18
+	  My unfily
+  </p>
 </div>
 
 <p class="blinkie-wrap"><img src="/static/blogarden-blinkie.gif" alt="Blogarden blinkie" class="blinkie"></p>
