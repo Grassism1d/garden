@@ -11,9 +11,10 @@ cssclasses:
 	  
 	  `"A COMPUTER CAN NEVER BE HELD ACCOUNTABLE,` 
 	  `THEREFORE A COMPUTER MUST NEVER MAKE A MANAGEMENT DECISION."`
-	  
-	  if im online, txt me, 
-	  
+	  	 	
+	  mastodon[]() - @nevermeetyouridols@mastodon.social
+	  matrix - @nevermeetyouridols:matrix.org
+	  fluxer - percas0#0298
 	  
 	  
   </p>
