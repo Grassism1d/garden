@@ -9,6 +9,12 @@ cssclasses:
   <p class="tui-lede">High School, >18
 	  My unfiltered ecosystem of analog upgrading, music opinions, thoughts on tech and Ai, life in high-school, and more.
 	  
+	  `"A COMPUTER CAN NEVER BE HELD ACCOUNTABLE,` 
+	  `THEREFORE A COMPUTER MUST NEVER MAKE A MANAGEMENT DECISION."`
+	  
+	  if im online, txt me, 
+	  
+	  
 	  
   </p>
 </div>
