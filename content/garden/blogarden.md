@@ -1,5 +1,5 @@
 ---
-title: Blogarden
+title: Purpose in Perserving
 created: 2026-10-26T20:05:17
 updated: 2026-10-26T20:05:17
 tags:
@@ -8,6 +8,8 @@ tags:
 cssclasses:
   - idk man
 ---
-this is a quick test of my blog site. nun much here yet, but it'll look cool asl soon.
+Why on earth did i make this?
+
+idk
 
 #published
