@@ -568,8 +568,6 @@ body {
 body:has(.page-listing) .right.sidebar { display: none; }
 body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minmax(0, 1fr); }
 /* ---- index Gengar + footer badges --------------------------------------- */
-.gengar-wrap { display: flex; justify-content: center; margin: 1.2rem 0; }
-.page img.gengar-inline { display: block; width: min(100%, 480px); height: auto; border: 0; image-rendering: pixelated; }
 #tui-badges {
   display: flex;
   flex-wrap: wrap;
@@ -580,7 +578,8 @@ body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minm
   margin-top: .5rem;
   border-top: 1px solid var(--lightgray);
 }
-#tui-badges img { height: 30px !important; width: auto !important; border: 0; image-rendering: auto; }
+#tui-badges img { height: auto; width: auto; border: 0; }
+#tui-badges img.gengar-badge { height: 30px !important; image-rendering: pixelated; }
 
 @media all and ($tablet) {
   .page > #quartz-body { grid-template-columns: 220px minmax(0, 1fr); }
