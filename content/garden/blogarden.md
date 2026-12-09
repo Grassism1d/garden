@@ -6,7 +6,6 @@ tags:
   - blog
   - meta
 cssclasses:
-  - idk man
 ---
 Why on earth did i make this?
 
