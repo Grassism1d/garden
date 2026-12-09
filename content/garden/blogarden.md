@@ -1,5 +1,5 @@
 ---
-title: Purpose in Perserving
+title: Purpose in Preserving
 created: 2026-10-26T20:05:17
 updated: 2026-10-26T20:05:17
 tags:

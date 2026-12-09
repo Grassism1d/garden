@@ -6,13 +6,14 @@ cssclasses:
 
 <div class="tui-hero">
   <p class="tui-prompt">timi@nros:~$ <span>cat welcome.txt</span></p>
-  <p class="tui-lede">High School, >18
+  <p class="tui-lede">High School, "less greater than 18"
 	  My unfiltered ecosystem of analog upgrading, music opinions, thoughts on tech and Ai, life in high-school, and more.
 	  
 	  `"A COMPUTER CAN NEVER BE HELD ACCOUNTABLE,` 
 	  `THEREFORE A COMPUTER MUST NEVER MAKE A MANAGEMENT DECISION."`
 	  	 	
-	  mastodon[]() - @nevermeetyouridols@mastodon.social
+	  
+	  [mastodon](https://mastodon.social/@nevermeetyouridols)
 	  matrix - @nevermeetyouridols:matrix.org
 	  fluxer - percas0#0298
 	  
