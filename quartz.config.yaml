@@ -16,7 +16,7 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Inter
+      header: Instrument Serif
       body: Inter
       code: IBM Plex Mono
     colors:

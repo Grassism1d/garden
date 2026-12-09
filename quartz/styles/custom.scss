@@ -1,3 +1,448 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* ==========================================================================
+   BLOGARDEN — editorial monochrome redesign
+   ========================================================================== */
+
+:root {
+  --headerFont: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --bodyFont: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --codeFont: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html { background: var(--light); }
+
+body {
+  background-color: var(--light);
+  background-image: radial-gradient(var(--lightgray) 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-top: 4px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--dark);
+  z-index: 3000;
+  pointer-events: none;
+}
+
+::selection { background: var(--dark); color: var(--light); }
+
+/* ---- page grid ---------------------------------------------------------- */
+.page { max-width: 1560px; margin: 0 auto; }
+
+.page > #quartz-body {
+  grid-template-columns: 270px minmax(0, 1fr) 310px;
+  column-gap: 2.4rem;
+  row-gap: 0;
+  align-items: start;
+}
+
+.page .sidebar {
+  padding: 1.6rem 1.4rem 3rem;
+  height: 100vh;
+  position: sticky;
+  top: 4px;
+  box-sizing: border-box;
+  gap: 1.5rem;
+}
+.page .sidebar.left { border-right: 1px solid var(--lightgray); }
+.page .sidebar.right { border-left: 1px solid var(--lightgray); }
+
+.page .center { padding: 0 1.8rem; min-width: 0; }
+
+.page .page-header {
+  margin: 0 auto;
+  padding: 1.4rem 0 1rem;
+  border-bottom: 1px solid var(--lightgray);
+  max-width: 820px;
+}
+.page .page-footer {
+  border-top: 2px solid var(--dark);
+  margin: 4rem auto 0;
+  padding: 1.1rem 0 2.5rem;
+  max-width: 820px;
+}
+.page article { max-width: 820px; margin: 0 auto; }
+
+/* ---- masthead & titles -------------------------------------------------- */
+.page .page-title {
+  margin: 0;
+  font-family: var(--headerFont);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+.page .page-title a { color: var(--dark); text-decoration: none; }
+.page .page-title a:hover {
+  background: transparent;
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.page .article-title {
+  font-family: var(--headerFont);
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  line-height: .9;
+  letter-spacing: -.045em;
+  margin: 0 0 1rem;
+}
+
+.page article h1,
+.page article h2,
+.page article h3,
+.page article h4,
+.page article h5,
+.page article h6 {
+  font-family: var(--headerFont);
+  font-weight: 400;
+  color: var(--dark);
+  letter-spacing: -.02em;
+}
+.page article h1 { font-size: 2.1rem; margin: 2.4rem 0 1rem; }
+.page article h2 { font-size: 1.55rem; margin: 2.2rem 0 .8rem; }
+.page article h3 { font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+.page article h4,
+.page article h5,
+.page article h6 { font-size: 1rem; margin: 1.4rem 0 .5rem; }
+.page article p,
+.page article li { line-height: 1.72; }
+
+/* anchor-link icons should not get the invert treatment */
+.page article h1 > a[role="anchor"],
+.page article h2 > a[role="anchor"],
+.page article h3 > a[role="anchor"],
+.page article h4 > a[role="anchor"] {
+  background: transparent !important;
+  color: var(--gray) !important;
+  text-decoration: none !important;
+}
+
+/* ---- links -------------------------------------------------------------- */
+.page a {
+  color: var(--dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: background-color .12s ease, color .12s ease;
+}
+.page a:hover { background: var(--dark); color: var(--light); text-decoration: none; }
+.page a.internal { background: transparent; padding: 0; border-radius: 0; }
+.page a.internal:hover { background: var(--dark); color: var(--light); }
+.page a.internal.tag-link {
+  text-decoration: none;
+  border: 1px solid var(--lightgray);
+  padding: 1px 6px;
+  font-family: var(--codeFont);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.page a.internal.tag-link:hover { background: var(--dark); color: var(--light); border-color: var(--dark); }
+
+/* ---- meta --------------------------------------------------------------- */
+.page .content-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  align-items: baseline;
+  margin: 0;
+  padding: .55rem 0;
+  border-top: 1px solid var(--lightgray);
+  border-bottom: 1px solid var(--lightgray);
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.page .content-meta a { color: var(--gray); text-decoration: none; }
+.page .content-meta a:hover { background: var(--dark); color: var(--light); }
+
+/* ---- prose -------------------------------------------------------------- */
+.page blockquote {
+  margin: 2rem 0;
+  padding: .1rem 0 .1rem 1.4rem;
+  border-left: 4px solid var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--dark);
+}
+.page blockquote p { margin: .5rem 0; }
+.page hr { height: 2px; border: 0; background: var(--dark); margin: 3rem 0; }
+.page img { border-radius: 0; border: 1px solid var(--lightgray); }
+.page .table-container table { border: 1px solid var(--gray); }
+.page th {
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  border-bottom: 2px solid var(--dark);
+}
+.page td { border-bottom: 1px solid var(--lightgray); }
+.page code { border-radius: 0; background: var(--lightgray); padding: .1rem .3rem; }
+.page pre { border-radius: 0; border: 1px solid var(--gray); background: var(--lightgray); }
+.page pre code { background: transparent; padding: 0; }
+.page .callout { border-radius: 0; border: 1px solid var(--gray); background: var(--light); }
+.page .callout[data-callout] { --color: var(--dark); --border: var(--gray); --bg: var(--lightgray); }
+
+/* ---- controls ----------------------------------------------------------- */
+.page .search-button {
+  border: 1px solid var(--dark);
+  border-radius: 0;
+  background: var(--light);
+  color: var(--dark);
+  padding: .4rem .6rem;
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.page .search-button p { margin: 0; }
+.page .search-button:hover { background: var(--dark); color: var(--light); }
+.page .search-bar {
+  border-radius: 0;
+  border: 1px solid var(--dark);
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--bodyFont);
+}
+.page .darkmode,
+.page .readermode {
+  border: 1px solid var(--lightgray);
+  border-radius: 0;
+  background: transparent;
+  padding: .3rem .4rem;
+}
+.page .darkmode:hover,
+.page .readermode:hover {
+  background: var(--dark);
+  color: var(--light);
+  border-color: var(--dark);
+}
+.page .explorer-toggle { background: transparent; border: 0; padding: 0; }
+.page .mobile-explorer { border: 1px solid var(--lightgray); padding: .3rem .4rem; }
+.page .mobile-explorer:hover { background: var(--dark); color: var(--light); }
+
+/* ---- explorer ----------------------------------------------------------- */
+.page .explorer { font-family: var(--codeFont); font-size: .78rem; }
+.page .explorer .title-button h2 {
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--gray);
+  margin: 0;
+}
+.page .explorer .folder-title {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .68rem;
+  color: var(--gray);
+}
+.page .explorer .nav-file-title,
+.page .explorer .folder-title { padding: .22rem .35rem; border-radius: 0; }
+.page .explorer .nav-file-title:hover,
+.page .explorer .folder-title:hover { background: var(--dark); color: var(--light); }
+.page .explorer .nav-file-title.active,
+.page .explorer .folder-title.active { background: var(--lightgray); color: var(--dark); }
+
+/* ---- recent notes ------------------------------------------------------- */
+.page .recent-notes { border-top: 1px solid var(--lightgray); padding-top: 1rem; }
+.page .recent-notes > h3 {
+  font-family: var(--codeFont);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--gray);
+  margin: 0 0 .6rem;
+}
+.page .recent-ul { list-style: none; padding: 0; margin: 0; counter-reset: recent; }
+.page .recent-li {
+  counter-increment: recent;
+  display: flex;
+  gap: .55rem;
+  border-bottom: 1px solid var(--lightgray);
+  padding: .55rem 0;
+}
+.page .recent-li::before {
+  content: counter(recent, decimal-leading-zero);
+  font-family: var(--codeFont);
+  font-size: .62rem;
+  color: var(--gray);
+  padding-top: .18rem;
+}
+.page .recent-li .section { flex: 1; min-width: 0; }
+.page .recent-li h3 {
+  font-family: var(--bodyFont);
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+}
+.page .recent-li h3 a { text-decoration: none; }
+.page .recent-li .meta {
+  font-family: var(--codeFont);
+  font-size: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray);
+  margin: .2rem 0 0;
+}
+.page .recent-li .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem;
+  list-style: none;
+  padding: 0;
+  margin: .3rem 0 0;
+}
+/* hide tag pages and the 404 from the recent list */
+.page .recent-li:has(a[href^="./tags/"]),
+.page .recent-li:has(a[href*="404"]) { display: none; }
+
+/* ---- right rail --------------------------------------------------------- */
+.page .right.sidebar { font-size: .85rem; }
+.page .graph h3,
+.page .backlinks h3,
+.page .toc h3 {
+  font-family: var(--codeFont);
+  font-size: .64rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--gray);
+  border-bottom: 1px solid var(--lightgray);
+  padding-bottom: .45rem;
+  margin: 0 0 .6rem;
+}
+.page .graph-container { border: 1px solid var(--lightgray); border-radius: 0; }
+.page .toc ul { list-style: none; padding: 0; margin: 0; font-size: .78rem; }
+.page .toc li { margin: .25rem 0; }
+.page .toc a { text-decoration: none; color: var(--darkgray); }
+.page .toc a:hover { color: var(--dark); background: transparent; text-decoration: underline; }
+.page .backlinks ul { list-style: none; padding: 0; }
+.page .backlinks li { border-bottom: 1px solid var(--lightgray); padding: .35rem 0; }
+
+/* ---- properties / breadcrumbs / footer ---------------------------------- */
+.page .breadcrumbs {
+  font-family: var(--codeFont);
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gray);
+  margin: 0 0 1.2rem;
+}
+.page .breadcrumbs a { color: var(--gray); text-decoration: none; }
+.page .note-properties {
+  border: 1px solid var(--lightgray);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--codeFont);
+  font-size: .7rem;
+}
+.page .note-properties th { text-transform: uppercase; letter-spacing: .08em; }
+.page .page-footer {
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gray);
+}
+.page .page-footer a { color: var(--gray); text-decoration: none; }
+.page .page-footer a:hover { background: var(--dark); color: var(--light); }
+
+/* ---- home --------------------------------------------------------------- */
+.hero {
+  border-top: 2px solid var(--dark);
+  border-bottom: 1px solid var(--lightgray);
+  padding: 1.4rem 0 1.8rem;
+  margin: 0 0 2rem;
+}
+.hero-kicker {
+  font-family: var(--codeFont);
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--gray);
+  margin: 0 0 .9rem;
+}
+.hero-lede {
+  font-family: var(--headerFont);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--dark);
+  margin: 0;
+  max-width: 60ch;
+}
+.hero-rule { height: 2px; background: var(--dark); border: 0; margin: 0; }
+body[data-slug="index"] .markdown-preview-view > ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--lightgray);
+}
+body[data-slug="index"] .markdown-preview-view > ul > li {
+  border-bottom: 1px solid var(--lightgray);
+  padding: .8rem 0;
+  font-family: var(--headerFont);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.1;
+}
+body[data-slug="index"] .markdown-preview-view > ul > li a { text-decoration: none; }
+body[data-slug="index"] .markdown-preview-view > ul > li a:hover { background: var(--dark); color: var(--light); }
+
+/* ---- responsive --------------------------------------------------------- */
+@media all and ($tablet) {
+  .page > #quartz-body { grid-template-columns: 240px minmax(0, 1fr); column-gap: 1.5rem; }
+  .page .sidebar.left { border-right: 1px solid var(--lightgray); }
+  .page .sidebar.right { border-left: 0; border-top: 1px solid var(--lightgray); }
+  .page .center { padding: 0 1.2rem; }
+  .page .page-header,
+  .page .page-footer,
+  .page article { max-width: 100%; }
+}
+
+@media all and ($mobile) {
+  body { padding-top: 3px; }
+  body::before { height: 3px; }
+  .page > #quartz-body { grid-template-columns: 1fr; }
+  .page .sidebar {
+    position: static;
+    height: auto;
+    padding: 1rem 0;
+    border: 0;
+  }
+  .page .sidebar.left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .8rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+  .page .sidebar.right { border-top: 1px solid var(--lightgray); flex-direction: column; }
+  .page .sidebar.right > * { max-height: none; }
+  .page .center { padding: 0 .9rem; }
+  .page .page-header { padding-top: 1rem; }
+  .page .article-title { font-size: clamp(2.6rem, 12vw, 4rem); }
+  .page .page-title { font-size: 1.6rem; }
+  .page .recent-notes { display: none; }
+  .page .graph { display: none; }
+  .page .sidebar .flex-component { width: 100%; }
+  .page article,
+  .page .page-header,
+  .page .page-footer { max-width: 100%; }
+  body[data-slug="index"] .markdown-preview-view > ul > li { font-size: 1.4rem; }
+}
