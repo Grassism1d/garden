@@ -12,4 +12,3 @@ Why on earth did i make this?
 
 idk
 
-#published
