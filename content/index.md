@@ -11,6 +11,8 @@ cssclasses:
 
 <p class="blinkie-wrap"><img src="/static/blogarden-blinkie.gif" alt="Blogarden blinkie" class="blinkie"></p>
 
+<p class="gengar-wrap"><img class="gengar-inline" src="/static/gengar.gif" alt="Gengar"></p>
+
 <div class="tui-dirs">
   <a href="/garden/"><span class="perm">drwxr-xr-x</span><span class="name">~/garden/</span><span class="desc">thoughts, notes, and tags</span></a>
   <a href="/tools-resources/"><span class="perm">drwxr-xr-x</span><span class="name">~/tools-resources/</span><span class="desc">tools and resources</span></a>

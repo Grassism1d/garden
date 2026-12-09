@@ -362,13 +362,17 @@ body {
 }
 .page .darkmode,
 .page .readermode {
-  border: 1px solid var(--lightgray);
+  border: 0 !important;
   border-radius: 0;
-  background: transparent;
-  padding: .25rem .3rem;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 .page .darkmode:hover,
-.page .readermode:hover { background: var(--dark); color: var(--light); border-color: var(--dark); }
+.page .readermode:hover {
+  background: transparent !important;
+  color: var(--dark) !important;
+}
 .page .explorer-toggle { background: transparent; border: 0; padding: 0; }
 .page .mobile-explorer { border: 1px solid var(--lightgray); padding: .25rem .3rem; }
 .page .mobile-explorer:hover { background: var(--dark); color: var(--light); }
@@ -448,7 +452,7 @@ body {
 .page .backlinks li:last-child { border-bottom: 0; }
 
 /* properties / breadcrumbs / footer */
-.page .breadcrumbs { font-family: var(--codeFont); font-size: .55rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: 0 0 1rem; }
+.page .breadcrumbs { display: none; font-family: var(--codeFont); font-size: .55rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: 0 0 1rem; }
 .page .breadcrumbs a { color: var(--gray); text-decoration: none; }
 .page .note-properties { border: 1px solid var(--lightgray); border-radius: 0; background: transparent; font-family: var(--codeFont); font-size: .64rem; }
 .page .note-properties th { text-transform: uppercase; letter-spacing: .06em; }
@@ -570,21 +574,20 @@ body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minm
   .page .page-listing .meta { font-size: .5rem; }
 }
 
-/* ---- fixed sprites ------------------------------------------------------ */
-#gengar {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  z-index: 1003;
-  pointer-events: none;
-  animation: gengar-spin 9s linear infinite;
+/* ---- index Gengar + footer badges --------------------------------------- */
+.gengar-wrap { display: flex; justify-content: center; margin: 1.2rem 0; }
+.page img.gengar-inline { display: block; width: min(100%, 480px); height: auto; border: 0; image-rendering: pixelated; }
+#tui-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  padding-top: .6rem;
+  margin-top: .5rem;
+  border-top: 1px solid var(--lightgray);
 }
-@keyframes gengar-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { #gengar { animation: none; } }
+#tui-badges img { height: 30px; width: auto; border: 0; image-rendering: auto; }
 
 /* laptop status pill lives bottom-left now */
 #laptop-status {
@@ -634,6 +637,5 @@ body:has(.page-listing) .page > #quartz-body { grid-template-columns: 250px minm
   .page .page-footer { padding: .5rem .8rem; }
   .page .tui-dirs a { grid-template-columns: 1fr; gap: .1rem; }
   .page .tui-dirs .desc { display: none; }
-  #gengar { width: 64px; height: 64px; right: 8px; bottom: 8px; }
   #laptop-status { left: 8px; bottom: 8px; font-size: 9px; padding: 4px 7px; }
 }
