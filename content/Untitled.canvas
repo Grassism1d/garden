@@ -1,7 +1,7 @@
 {
 	"nodes":[
-		{"id":"16ddfaa947f01028","x":-100,"y":-660,"width":400,"height":400,"type":"file","file":"tools-resources/toolbox.md"},
-		{"id":"67cdf34504ec82f5","x":386,"y":-460,"width":400,"height":500,"type":"file","file":"index.md"},
+		{"id":"16ddfaa947f01028","type":"file","file":"tools-resources/toolbox.md","x":-100,"y":-660,"width":400,"height":400},
+		{"id":"67cdf34504ec82f5","type":"file","file":"index.md","x":386,"y":-460,"width":400,"height":500},
 		{"id":"3463f8b0e8902019","type":"file","file":"garden/note.md","x":1080,"y":176,"width":400,"height":400},
 		{"id":"4cd61abb74123bac","type":"file","file":"garden/blogarden.md","x":-14,"y":176,"width":400,"height":400}
 	],
