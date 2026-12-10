@@ -1,5 +1,33 @@
 # Blogarden tools
 
+## Daily workflow (the short version)
+
+- **Write and add photos in Obsidian.** The vault to open is
+  `/home/timi/Projects/garden/content`. It is already set up to save images to
+  `content/attachments/`.
+- **Saving is enough.** A user timer (`blog-autosync.timer`) rebuilds and
+  deploys every 5 minutes while this laptop is on. There is also a
+  **Push Blogarden** launcher (search it in the app menu) to publish
+  immediately.
+- **Zed is only for the site itself** — `quartz/styles/custom.scss`,
+  `quartz.config.yaml`, `tools/inject_tui.py`. Do not open it to write posts.
+- **The terminal is optional** — only for debugging; `blog_push.sh` does the
+  same thing as the button.
+
+| You want to… | Use |
+| --- | --- |
+| Write a note / post | Obsidian (`content/`) |
+| Add a photo | Drag or paste it into Obsidian |
+| Add an external link | Paste it into the note |
+| Change the look/theme | Zed → `quartz/styles/custom.scss` |
+| Change badges / TUI bar | Zed → `tools/inject_tui.py` |
+| Publish now | **Push Blogarden** launcher |
+| Wait for auto-publish | Do nothing (≤5 min) |
+
+Folders become URLs: `content/garden/note.md` → `/garden/note`, and
+`content/index.md` is the home page. Drafts go in `content/drafts/` or
+`content/private/` (both ignored by the build).
+
 ## Golden rule: edit `content/`, never `public/`
 
 `public/` (including `public/index.html`) is **generated** by `npx quartz build`.
