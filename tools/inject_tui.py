@@ -11,6 +11,10 @@ BAR_END = "<!-- tui-bar:end -->"
 SHORT_START = "<!-- tui-shortcuts:start -->"
 SHORT_END = "<!-- tui-shortcuts:end -->"
 
+# Quartz emits tiny <meta http-equiv="refresh"> stubs for case/alias URL
+# variants. They have no <body>, so they cannot carry the footer badges.
+REDIRECT_RE = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)
+
 TUI_BAR = f"""{BAR_START}
 <header id="tui-bar">
   <div class="tui-path"><a href="/">~</a><span id="tui-path" class="tui-path-rest"></span></div>
@@ -151,8 +155,12 @@ def main() -> int:
     short_re = re.compile(re.escape(SHORT_START) + r".*?" + re.escape(SHORT_END), re.S)
     badge_re = re.compile(r"<!-- tui-badges:start -->.*?<!-- tui-badges:end -->", re.S)
     count = 0
+    skipped = 0
     for page in root.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
+        if REDIRECT_RE.search(text) or "<body" not in text.lower():
+            skipped += 1
+            continue
         text = status_re.sub("", text)
         text = bar_re.sub("", text)
         text = short_re.sub("", text)
@@ -186,7 +194,7 @@ def main() -> int:
             text += "\n" + TAIL + "\n"
         page.write_text(text, encoding="utf-8")
         count += 1
-    print(f"injected TUI chrome into {count} HTML files")
+    print(f"injected TUI chrome into {count} HTML files ({skipped} redirect stubs skipped)")
     return 0
 
 

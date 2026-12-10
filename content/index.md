@@ -16,6 +16,19 @@ cssclasses:
   <p class="tui-lede">High School, 
 	  My unfiltered ecosystem of analog upgrading, music opinions, thoughts on tech and Ai, life in high-school, and more.
 	  
+	
+
+
+# TEMPORAILY POSTPONED 
+**This blog-site will not have any updates, or really anything until I can fully fix and modify the site properly.** 
+Until then, [check out what i'm doing on here!](https://mastodon.social/@nevermeetyouridols)
+
+more info - [blogarden - POSTPONED](blogarden%20-%20POSTPONED.md)
+
+If you are just stumbling upon this site online and wanna say hi, [text me on matrix here!](https://matrix.to/#/@nevermeetyouridols:matrix.org)
+
+
+	  
 	  `"A COMPUTER CAN NEVER BE HELD ACCOUNTABLE,
 	  THEREFORE A COMPUTER MUST NEVER MAKE A MANAGEMENT DECISION."`
 	  	 		  

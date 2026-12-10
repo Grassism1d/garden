@@ -59,6 +59,7 @@ python3 "$ROOT/tools/inject_tui.py" public >>"$LOG" 2>&1
 
 # Fail closed: never deploy a build whose pages lost the footer badges.
 if ! python3 - "$ROOT/public" >>"$LOG" 2>&1 <<'PY'
+import re
 import sys
 from pathlib import Path
 
@@ -70,18 +71,29 @@ required = (
     "blinkies.cafe",
     "altered-deal.png",
 )
+redirect_re = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)
 pages = list(root.rglob("*.html"))
 bad = []
+checked = 0
+skipped = 0
 for page in pages:
     text = page.read_text(encoding="utf-8", errors="ignore")
+    # Redirect/alias stubs have no <body> and legitimately carry no badges.
+    if redirect_re.search(text) or "<body" not in text.lower():
+        skipped += 1
+        continue
+    checked += 1
     missing = [marker for marker in required if marker not in text]
     if missing:
         bad.append(f"{page.relative_to(root)}: missing {', '.join(missing)}")
+if checked == 0:
+    print("BADGE GUARD FAILED: no regular HTML pages found", file=sys.stderr)
+    raise SystemExit(1)
 if bad:
     print("BADGE GUARD FAILED:", file=sys.stderr)
     print("\n".join(bad), file=sys.stderr)
     raise SystemExit(1)
-print(f"badge guard ok ({len(pages)} HTML pages)")
+print(f"badge guard ok ({checked} pages, {skipped} redirect stubs skipped)")
 PY
 then
   log "BADGE GUARD FAILED"
