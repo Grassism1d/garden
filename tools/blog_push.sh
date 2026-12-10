@@ -46,6 +46,9 @@ if [ ! -d node_modules ]; then
   npm ci >>"$LOG" 2>&1
 fi
 
+# public/ is generated: start clean so deleted notes/images don't linger.
+rm -rf public
+
 if ! timeout 300 nice -n 10 ionice -c3 npx quartz build -d content -o public >>"$LOG" 2>&1; then
   log "BUILD FAILED"
   exit 1
@@ -53,6 +56,39 @@ fi
 log "build ok"
 
 python3 "$ROOT/tools/inject_tui.py" public >>"$LOG" 2>&1
+
+# Fail closed: never deploy a build whose pages lost the footer badges.
+if ! python3 - "$ROOT/public" >>"$LOG" 2>&1 <<'PY'
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+required = (
+    "tui-badges:start",
+    "noskid-badge.svg",
+    "gengar-badge.gif",
+    "blinkies.cafe",
+    "altered-deal.png",
+)
+pages = list(root.rglob("*.html"))
+bad = []
+for page in pages:
+    text = page.read_text(encoding="utf-8", errors="ignore")
+    missing = [marker for marker in required if marker not in text]
+    if missing:
+        bad.append(f"{page.relative_to(root)}: missing {', '.join(missing)}")
+if bad:
+    print("BADGE GUARD FAILED:", file=sys.stderr)
+    print("\n".join(bad), file=sys.stderr)
+    raise SystemExit(1)
+print(f"badge guard ok ({len(pages)} HTML pages)")
+PY
+then
+  log "BADGE GUARD FAILED"
+  echo "Deploy aborted: footer badges are missing from the generated HTML." >&2
+  exit 1
+fi
+log "badge guard ok"
 
 ssh -o BatchMode=yes mos 'mkdir -p /mnt/NRO-Capricorn/appdata/blog/public' >>"$LOG" 2>&1
 rsync -a --delete public/ mos:/mnt/NRO-Capricorn/appdata/blog/public/ >>"$LOG" 2>&1
