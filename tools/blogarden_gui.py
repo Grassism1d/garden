@@ -206,7 +206,18 @@ class Blogarden(Gtk.Window):
         head = "?"
         pending = "?"
         try:
-            status = run("git", "status", "--short", "--branch").stdout.splitlines()
+            status = run(
+                "git",
+                "status",
+                "--short",
+                "--branch",
+                "--",
+                "content",
+                "quartz",
+                "quartz.config.yaml",
+                "package.json",
+                "tools",
+            ).stdout.splitlines()
             if status:
                 branch = status[0].replace("## ", "").strip()
                 changed = [line for line in status[1:] if line.strip()]
@@ -215,15 +226,22 @@ class Blogarden(Gtk.Window):
         except Exception as exc:  # pragma: no cover - defensive only
             pending = f"error: {exc}"
 
+        try:
+            auto = run("systemctl", "--user", "is-active", "blog-autosync.timer").stdout.strip()
+            auto = "on (5 min)" if auto == "active" else "off (manual only)"
+        except Exception:
+            auto = "unknown"
+
+        try:
+            heartbeat = run("systemctl", "--user", "is-active", "blog-heartbeat.timer").stdout.strip()
+            heartbeat = "on" if heartbeat == "active" else "off"
+        except Exception:
+            heartbeat = "unknown"
+
         if os.path.exists(PUSH_LOG):
             stamp = datetime.fromtimestamp(os.path.getmtime(PUSH_LOG)).strftime("%Y-%m-%d %H:%M")
         else:
             stamp = "never"
-
-        auto = run("systemctl", "--user", "is-active", "blog-autosync.timer").stdout.strip()
-        auto = "on (5 min)" if auto == "active" else "off (manual only)"
-        heartbeat = run("systemctl", "--user", "is-active", "blog-heartbeat.timer").stdout.strip()
-        heartbeat = "on" if heartbeat == "active" else "off"
 
         values = {
             "branch": branch,
