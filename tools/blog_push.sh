@@ -31,7 +31,7 @@ HASH=$(
       ! -path '*/.obsidian/*' ! -path '*/.trash/*' \
       ! -path '*/private/*' ! -path '*/templates/*' -print0 \
       | sort -z | xargs -0 sha256sum
-    sha256sum quartz.config.yaml package.json quartz/styles/custom.scss 2>/dev/null || true; find quartz/static -type f -print0 2>/dev/null | sort -z | xargs -0 sha256sum 2>/dev/null || true; find tools -type f -print0 2>/dev/null | sort -z | xargs -0 sha256sum 2>/dev/null || true
+    sha256sum quartz.config.yaml package.json quartz/styles/custom.scss 2>/dev/null || true; find quartz/static -type f -print0 2>/dev/null | sort -z | xargs -0 sha256sum 2>/dev/null || true; find tools -type f ! -path '*/__pycache__/*' ! -name '*.pyc' -print0 2>/dev/null | sort -z | xargs -0 sha256sum 2>/dev/null || true
   } | sha256sum | awk '{print $1}'
 )
 

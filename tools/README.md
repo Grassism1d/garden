@@ -5,10 +5,8 @@
 - **Write and add photos in Obsidian.** The vault to open is
   `/home/timi/Projects/garden/content`. It is already set up to save images to
   `content/attachments/`.
-- **Saving is enough.** A user timer (`blog-autosync.timer`) rebuilds and
-  deploys every 5 minutes while this laptop is on. There is also a
-  **Push Blogarden** launcher (search it in the app menu) to publish
-  immediately.
+- **Publishing is manual.** Open the **Blogarden** app (search it in the app
+  menu) and press **Publish now**. There is no 5-minute auto-publisher anymore.
 - **Zed is only for the site itself** — `quartz/styles/custom.scss`,
   `quartz.config.yaml`, `tools/inject_tui.py`. Do not open it to write posts.
 - **The terminal is optional** — only for debugging; `blog_push.sh` does the
@@ -21,8 +19,10 @@
 | Add an external link | Paste it into the note |
 | Change the look/theme | Zed → `quartz/styles/custom.scss` |
 | Change badges / TUI bar | Zed → `tools/inject_tui.py` |
-| Publish now | **Push Blogarden** launcher |
-| Wait for auto-publish | Do nothing (≤5 min) |
+| Preview before publishing | Blogarden app → **Preview locally** |
+| Publish | Blogarden app → **Publish now** |
+| Open CSS/notes/tools folders | Blogarden app buttons |
+| See why a push failed | Blogarden app → **View push log** |
 
 Folders become URLs: `content/garden/note.md` → `/garden/note`, and
 `content/index.md` is the home page. Drafts go in `content/drafts/` or
@@ -61,7 +61,10 @@ attached to every page automatically by `inject_tui.py`.
   not)**, rsyncs `public/` to `mos`, commits content/config/tools/static, and
   pushes to GitHub.
 - **blog_heartbeat.sh** — writes the laptop heartbeat used by the online pill.
-- **blog_push_gui.sh** — zenity wrapper for the Push Blogarden action.
+- **blogarden_gui.py** — the Blogarden control panel: publish, preview locally,
+  open the notes/CSS/tools folders, open Obsidian/Zed, view the push log, and
+  inspect git status. `blog_push_gui.sh` is a compatibility wrapper that
+  launches it.
 
 Badge assets live in `quartz/static/`:
 `noskid-badge.svg`, `gengar-badge.gif`, `altered-deal.png`, `star.png`.
